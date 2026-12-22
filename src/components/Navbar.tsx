@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, Copy, Linkedin, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, Copy, Linkedin, Mail, Menu, Phone, X } from 'lucide-react';
 
 export type PageRoute =
   | 'home'
@@ -164,6 +164,28 @@ function ContactIconActions() {
 
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [portfolioMenuOpen, setPortfolioMenuOpen] = useState(false);
+  const [mobilePortfolioOpen, setMobilePortfolioOpen] = useState(false);
+  const portfolioRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (portfolioRef.current && !portfolioRef.current.contains(e.target as Node)) {
+        setPortfolioMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPortfolioMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   if (currentPage === 'home') {
     return (
@@ -174,6 +196,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => {
               onNavigate('home');
               setMobileOpen(false);
+              setPortfolioMenuOpen(false);
             }}
             className="text-left text-[1.05rem] font-semibold tracking-tight text-white hover:text-[#e87d2a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -183,21 +206,70 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <nav className="hidden md:flex items-center gap-7 text-[0.95rem]">
             <button
               type="button"
-              onClick={() => onNavigate('home', 'top')}
+              onClick={() => {
+                setPortfolioMenuOpen(false);
+                onNavigate('home', 'top');
+              }}
               className="font-bold text-white hover:text-[#e87d2a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Home
             </button>
+
+            <div ref={portfolioRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setPortfolioMenuOpen((prev) => !prev)}
+                aria-expanded={portfolioMenuOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  portfolioMenuOpen ? 'text-[#e87d2a]' : 'text-white/90 hover:text-[#e87d2a]'
+                }`}
+              >
+                <span>Portfolio</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-150 ${
+                    portfolioMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {portfolioMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-0 top-9 z-50 w-52 rounded bg-white py-1.5 text-[#191100] shadow-xl border border-[#e87d2a]/40"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPortfolioMenuOpen(false);
+                      onNavigate('home', 'portfolio');
+                    }}
+                    className="block w-full px-4 py-2.5 text-left text-[0.86rem] font-semibold text-[#191100] hover:bg-[#ffecdd] hover:text-[#e87d2a] transition-colors cursor-pointer"
+                  >
+                    Project Summary
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPortfolioMenuOpen(false);
+                      onNavigate('bajaj-markets');
+                    }}
+                    className="block w-full px-4 py-2.5 text-left text-[0.86rem] font-semibold text-[#191100] hover:bg-[#ffecdd] hover:text-[#e87d2a] transition-colors cursor-pointer border-t border-black/5"
+                  >
+                    Project Details
+                  </button>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
-              onClick={() => onNavigate('home', 'portfolio')}
-              className="font-medium text-white/90 hover:text-[#e87d2a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Portfolio
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('home', 'about')}
+              onClick={() => {
+                setPortfolioMenuOpen(false);
+                onNavigate('home', 'about');
+              }}
               className="font-medium text-white/90 hover:text-[#e87d2a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               About
@@ -231,16 +303,49 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               >
                 Home
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onNavigate('home', 'portfolio');
-                  setMobileOpen(false);
-                }}
-                className="text-left font-medium text-white/90 hover:text-[#e87d2a] py-1"
-              >
-                Portfolio
-              </button>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobilePortfolioOpen((prev) => !prev)}
+                  aria-expanded={mobilePortfolioOpen}
+                  className="flex w-full items-center justify-between text-left font-medium text-white/90 hover:text-[#e87d2a] py-1"
+                >
+                  <span>Portfolio</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-150 ${
+                      mobilePortfolioOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobilePortfolioOpen && (
+                  <div className="mt-1 ml-3 flex flex-col gap-1 border-l border-[#e87d2a]/60 pl-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onNavigate('home', 'portfolio');
+                        setMobilePortfolioOpen(false);
+                        setMobileOpen(false);
+                      }}
+                      className="text-left text-[0.84rem] font-medium text-white/85 hover:text-[#e87d2a] py-1"
+                    >
+                      Project Summary
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onNavigate('bajaj-markets');
+                        setMobilePortfolioOpen(false);
+                        setMobileOpen(false);
+                      }}
+                      className="text-left text-[0.84rem] font-medium text-white/85 hover:text-[#e87d2a] py-1"
+                    >
+                      Project Details
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <button
                 type="button"
                 onClick={() => {
