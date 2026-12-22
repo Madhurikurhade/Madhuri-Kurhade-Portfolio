@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-canvas: #f6f4f0;
+  --color-ink: #191100;
+  --color-navy: #27326d;
+  --color-accent: #e87d2a;
+  --color-accent-bright: #ff6f00;
+  --color-peach: #ffecdd;
+  --color-peach-soft: #fff0e5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #f6f4f0;
+    color: #191100;
+  }
+
+  body {
+    background-color: #f6f4f0;
+    color: #191100;
+    margin: 0;
+  }
+}
+
+.section-heading {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #27326d;
+  line-height: 1.25;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 6.5rem;
+  height: 2.5px;
+  background-color: #e87d2a;
+  margin-top: 0.25rem;
+}
+
+.section-heading-full {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #27326d;
+  line-height: 1.25;
+  padding-bottom: 0.35rem;
+  border-bottom: 2.5px solid #e87d2a;
+}
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #e87d2a;
+  background-color: #ffffff;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #191100;
+  line-height: 1.25;
+  min-height: 2.2rem;
+}
+
+.skill-chip::before {
+  content: "•";
+  color: #e87d2a;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.tag-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #e87d2a;
+  background-color: #f6f4f0;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #191100;
+}
+
+.tag-box::before {
+  content: "•";
+  color: #e87d2a;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
